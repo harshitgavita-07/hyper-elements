@@ -127,32 +127,77 @@ const pxIn = (value: Json | undefined, room: number) => {
 /** A width or a max width the builder's table draws: px, or a percentage of its place. */
 const drawn = (value: Json | undefined) => (typeof value === "number" ? value > 0 : typeof value === "string" && /^\d+(\.\d+)?(px|%)$/.test(value.trim()) && parseFloat(value) > 0);
 
+const inPx = (value: Json | undefined) => typeof value === "number" || (typeof value === "string" && /^\d+(\.\d+)?px$/.test(value.trim()));
+const inPercent = (value: Json | undefined): value is string => typeof value === "string" && /^\d+(\.\d+)?%$/.test(value.trim());
+
 /**
- * The Table as the builder's table takes it, and what it draws otherwise (`note`). In a Row its width is its
- * column's share, as Elements draws it, not the table's own too; so is a max width in %, which Elements takes of the
- * row: the column has it, and the table fills the column. A Document's row doesn't narrow, so there it's px of the
- * row; an Email's or a Page's columns stack on phones, where Elements' table keeps that share of the screen and the
- * builder's fills its column (an HTML block in the column would too). A border that draws no line is no border.
+ * The Table as the builder's table takes it (`node`), as an HTML block draws it at its width (`drawn`), and what the
+ * builder's table draws otherwise (`note`). In a Row its width and max width are its column's, as Elements draws it,
+ * not the table's own too. Where the Row's children fill it, the builder's column is as wide and the table fills it:
+ * a max width in % is px of the row in a Document, whose row doesn't narrow. Where they leave room free, which the
+ * builder's columns share (`room` is the builder's), the table keeps the width Elements draws it at: in px in an
+ * Email; in a Page or a Document, its px sizes as given and its % ones rebased from the Row to the builder's column.
+ * A border that draws no line is no border.
  */
-export function builderTableNode(node: Node, path: string, place: TablePlace, parent: ResolvedNode): { node: Node; note?: string } {
+export function builderTableNode(node: Node, path: string, place: TablePlace, parent: ResolvedNode, room?: number): { node: Node; drawn: Node; note?: string; drawnNote?: string } {
   const style = { ...node.style };
   let note: string | undefined;
+  let drawnNote: string | undefined;
+  let drawn = node;
   if (parent.type === "Row") {
-    delete style.width;
-    const max = style.maxWidth;
-    if (typeof max === "string" && /^\d+(\.\d+)?%$/.test(max.trim()) && parseFloat(max) < 100) {
-      const row = parent.contentWidth ?? parent.available;
-      if (place.at("root").type === "Document" && row !== null) style.maxWidth = Math.round(((row * parseFloat(max)) / 100) * 100) / 100;
+    const { width: _width, maxWidth: _maxWidth, ...placed } = style;
+    drawn = { ...node, style: placed };
+    const root = place.at("root");
+    const document = root.type === "Document";
+    const own = place.at(path).width;
+    // Where the Row's columns stack, Elements' table fills the screen, at most as wide as the Row. Elements stacks an
+    // Email's on every phone, a Page's on windows up to its breakpoints.mobile (480px by default). A table that wide
+    // fills them too; one narrower, or a share of its column below 100%, doesn't.
+    const stacks = !document && parent.props.stackOnMobile !== false;
+    const phone = Math.min(root.type === "Page" ? ((root.props.breakpoints as { mobile?: number } | undefined)?.mobile ?? 480) : Infinity, parent.contentWidth ?? Infinity);
+    const narrowsPhones = (value: Json | undefined) => (inPercent(value) ? parseFloat(value) < 100 : inPx(value) && parseFloat(String(value)) < phone - 0.5);
+    // An HTML block draws it at its desktop width, which a narrower phone shrinks.
+    if (stacks && narrowsPhones(own ?? undefined)) drawnNote = "a Table kept as an HTML block in a Row keeps its desktop width in the builder on phones, where the columns stack and Elements' fills the screen";
+    if (room !== undefined && own !== null && own < room - 0.5) {
+      const given = [style.width, style.maxWidth].filter((value) => value !== undefined);
+      const share = (fraction: number) => `${Math.round(fraction * 10000) / 100}%`;
+      if (place.at("root").type === "Email") {
+        // An Email is as wide on every desktop, so the px Elements draws it at is its width there (and on phones in a
+        // Row that doesn't stack, where Elements keeps it).
+        if (!given.length || !given.every(inPx)) {
+          style.width = Math.round(own * 100) / 100;
+          delete style.maxWidth;
+        }
+      } else if (!given.length) style.width = share(own / room);
       else {
-        delete style.maxWidth;
-        // (A Row that doesn't stack keeps its columns side by side on phones too, so the share is the same there.)
-        if (parent.props.stackOnMobile !== false) note = "a max width in % of a Table in a Row is its column's in the builder's table: on phones, where the columns stack, the table fills its column";
+        // A Page's narrows: each size keeps its own unit, so a px cap still caps a % width there. A % past the
+        // column is the column, as Elements' table is never wider than its column in a Row.
+        const row = parent.contentWidth ?? room;
+        for (const key of ["width", "maxWidth"] as const) {
+          const value = style[key];
+          if (inPercent(value)) style[key] = share(Math.min(1, (parseFloat(value) / 100) * (row / room)));
+        }
+        // Elements' table is never wider than its column in a Row, as a max width of 100% keeps the builder's.
+        if (inPx(style.width) && style.maxWidth === undefined) style.maxWidth = "100%";
       }
+      if (stacks && (narrowsPhones(style.width) || narrowsPhones(style.maxWidth))) note = "a Table in a Row with room beside it keeps its width in the builder's table on phones, where the columns stack and Elements' fills the screen";
+    } else {
+      delete style.width;
+      const max = style.maxWidth;
+      if (inPercent(max) && parseFloat(max) < 100) {
+        const row = parent.contentWidth ?? parent.available;
+        if (document && row !== null) style.maxWidth = Math.round(((row * parseFloat(max)) / 100) * 100) / 100;
+        else {
+          delete style.maxWidth;
+          // (A Row that doesn't stack keeps its columns side by side on phones too, so the share is the same there.)
+          if (parent.props.stackOnMobile !== false) note = "a max width in % of a Table in a Row is its column's in the builder's table: on phones, where the columns stack, the table fills its column";
+        }
+      } else if (!document && inPx(max)) delete style.maxWidth;
     }
   }
   const border = place.at(path).style.border as Border | undefined;
   if (style.border !== undefined && !SIDES.some((side) => drawsLine(border?.[side]))) delete style.border;
-  return { node: { ...node, style }, note };
+  return { node: { ...node, style }, drawn, note, drawnNote };
 }
 
 /**

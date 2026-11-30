@@ -76,8 +76,11 @@ function inheritedHidden(own: ResolvedNode): Record<string, Json> {
 
 const TEXT_FIELDS = ["fontFamily", "fontSize", "fontWeight", "color", "textAlign", "lineHeight", "letterSpacing"].flatMap((key) => [`style.${key}`, `mobile.${key}`]);
 
-/** The tool a block is in the builder, with `around` its space in its column (its stack's gap, padding). */
-export function blockTool(node: Node, path: string, parent: ResolvedNode, around: Sides, place: Place): Block | Block[] {
+/**
+ * The tool a block is in the builder, with `around` its space in its column (its stack's gap, padding). In a Row,
+ * `room` is how wide the builder draws inside its column, which is wider than Elements' where the Row has room free.
+ */
+export function blockTool(node: Node, path: string, parent: ResolvedNode, around: Sides, place: Place, room?: number): Block | Block[] {
   const own = place.at(path);
   const id = meta(node.id, TOOLS[node.type]);
   const hiding = { hideOnMobile: node.hidden?.mobile || undefined, hideOnDesktop: node.hidden?.desktop || undefined };
@@ -259,9 +262,14 @@ export function blockTool(node: Node, path: string, parent: ResolvedNode, around
     case "PageBreak":
       return place.put(block("page_break"));
     case "Table": {
-      const { node: table, note } = builderTableNode(node, path, place, parent);
-      const values = tableValues(table, path, place, alignIn(parent));
-      if (typeof values === "string") return place.locked(node, path, values, around);
+      const { node: table, note, drawn, drawnNote } = builderTableNode(node, path, place, parent, room);
+      // In a Row, alignItems places its columns up and down: the table sits at the start of its column, as Elements'.
+      const values = tableValues(table, path, place, parent.type === "Row" ? "left" : alignIn(parent));
+      if (typeof values === "string") {
+        const locked = place.locked(drawn, path, values, around);
+        if (drawnNote) place.report.push(`${path}: ${drawnNote}`);
+        return locked;
+      }
       place.sayLeftOut("table", table, path, TABLE_FIELDS);
       if (note) place.report.push(`${path}: ${note}`);
       return place.put(block("table", hiding), merge({ ...values, containerPadding: cssSides(around), ...id }, hiddenOf("table", table)));

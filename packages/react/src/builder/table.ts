@@ -186,12 +186,9 @@ export function builderTableNode(node: Node, path: string, place: TablePlace, pa
       const max = style.maxWidth;
       if (inPercent(max) && parseFloat(max) < 100) {
         const row = parent.contentWidth ?? parent.available;
+        // (On phones, where the columns stack, Elements' table fills the screen as the builder's fills its column.)
         if (document && row !== null) style.maxWidth = Math.round(((row * parseFloat(max)) / 100) * 100) / 100;
-        else {
-          delete style.maxWidth;
-          // (A Row that doesn't stack keeps its columns side by side on phones too, so the share is the same there.)
-          if (parent.props.stackOnMobile !== false) note = "a max width in % of a Table in a Row is its column's in the builder's table: on phones, where the columns stack, the table fills its column";
-        }
+        else delete style.maxWidth;
       } else if (!document && inPx(max)) delete style.maxWidth;
     }
   }

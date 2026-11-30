@@ -756,7 +756,7 @@ describe("a Table", () => {
     }
   });
 
-  it("gives a Table in a Row with a max width in % its column, and says a phone draws it otherwise, but in a Document", () => {
+  it("gives a Table in a Row with a max width in % its column, which phones draw as Elements does, but in a Document", () => {
     const inRow = (Root: typeof Email | typeof Page | typeof Document, row: Record<string, unknown> = {}, stackOnMobile = true) => (
       <Root>
         <Row style={row} stackOnMobile={stackOnMobile}>
@@ -775,8 +775,8 @@ describe("a Table", () => {
       const [table] = tables(design);
       expect(table.values.width, Root.name).toBe("100%");
       expect(table.values.maxWidth, Root.name).toBe("100%");
-      expect(report, Root.name).toEqual(["root.children[0].children[0]: a max width in % of a Table in a Row is its column's in the builder's table: on phones, where the columns stack, the table fills its column"]);
-      // A Row that doesn't stack keeps the share on phones too: nothing to say.
+      // On phones, where the columns stack, Elements' table fills the screen as the builder's fills its column.
+      expect(report, Root.name).toEqual([]);
       expect(toDesign(inRow(Root, {}, false)).report, Root.name).toEqual([]);
     }
     // A Document's row doesn't narrow: half of it, in px, of the row's own width.

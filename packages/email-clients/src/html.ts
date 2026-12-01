@@ -323,6 +323,46 @@ const utf8Bytes = (text: string) => new TextEncoder().encode(text).length;
 const FONT_STYLESHEET = /fonts\.googleapis\.com|use\.typekit\.net|fonts\.bunny\.net|fast\.fonts\.net|fonts\.cdnfonts\.com|\bfonts?\b/i;
 
 /**
+ * An element caniemail's tables say clients don't support at all, in a whole email's HTML: a <form>, a <video>, an
+ * <audio>, or a stylesheet <link> that isn't a web font's (a web font's <link> is the web fonts note's). caniemail
+ * keeps no table for a <script> or an <iframe>; what only captures found is the models package's.
+ */
+export const HTML_ELEMENTS: readonly HtmlCheck[] = [
+  {
+    test: pattern(/<form[\s>]/i),
+    clients: ["outlook", "yahoo", "protonmail", "fastmail", "hey", "gmx", "web-de", "orange", "sfr", "laposte", "mail-ru", "ionos"],
+    removes: "a <form>: the client removes it, and nothing in it can be submitted",
+    fix: "link to a page with the form instead",
+    feature: "html-form",
+  },
+  {
+    test: pattern(/<video[\s>]/i),
+    clients: ["outlook", "outlook-com", "outlook-app", "gmail", "gmail-app", "gmail-app-other", "yahoo", "aol", "protonmail", "fastmail", "hey", "gmx", "web-de", "orange", "laposte", "mail-ru", "ionos"],
+    removes: "a <video>: the client removes it, and the video never plays",
+    fix: "link a poster image to the video's page",
+    feature: "html-video",
+  },
+  {
+    test: pattern(/<audio[\s>]/i),
+    clients: ["outlook", "outlook-com", "outlook-mac", "outlook-app", "gmail", "gmail-app", "gmail-app-other", "yahoo", "aol", "protonmail", "fastmail", "hey", "gmx", "web-de", "orange", "laposte", "mail-ru", "ionos"],
+    removes: "an <audio>: the client removes it, and the audio never plays",
+    fix: "link to the audio's page",
+    feature: "html-audio",
+  },
+  {
+    // A stylesheet <link> that isn't a font service's or a fonts file's: the web fonts note covers those.
+    test: (markup) =>
+      [...markup.matchAll(/<link\b[^>]*>/gi)].some(
+        ([tag]) => /\brel\s*=\s*["']?[^"'>]*\bstylesheet\b/i.test(tag) && !FONT_STYLESHEET.test(/\bhref\s*=\s*["']?([^"'\s>]*)/i.exec(tag)?.[1] ?? "")
+      ),
+    clients: ["outlook-com", "outlook-mac", "outlook-app", "gmail", "gmail-app", "gmail-app-other", "yahoo", "aol", "samsung-email", "thunderbird", "protonmail", "fastmail", "hey", "gmx", "web-de", "orange", "sfr", "laposte", "wp-pl", "mail-ru", "ionos"],
+    removes: "a stylesheet <link>: the client never loads it, and its styles never apply",
+    fix: "put the styles in a <style> in the <head>, or write them inline",
+    feature: "html-link",
+  },
+];
+
+/**
  * What a whole email's HTML has that email clients remove or change, each at its first line (renderInEmailClients(html)'s checks,
  * from caniemail's tables and Gmail's limits). Comments and scripts are blanked first (blankUnread()), keeping lines.
  */
@@ -361,6 +401,10 @@ export function documentNotes(html: string): EmailHtmlDiagnostic[] {
 
   for (const check of HTML_CSS) {
     if (NOT_ON_A_DOCUMENT.has(check) || !check.test(markup, [])) continue;
+    note(check.removes, check.clients, check.fix, check.feature, firstLine((text) => check.test(text, [])));
+  }
+  for (const check of HTML_ELEMENTS) {
+    if (!check.test(markup, [])) continue;
     note(check.removes, check.clients, check.fix, check.feature, firstLine((text) => check.test(text, [])));
   }
   const styles = styleElements(markup);

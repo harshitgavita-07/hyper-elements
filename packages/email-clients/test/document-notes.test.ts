@@ -167,4 +167,27 @@ describe("documentNotes(): the checks on a whole email", () => {
       [11, "opacity"],
     ]);
   });
+  it("notes a <form>, a <video>, an <audio>, and a stylesheet <link> at their first lines, once each", () => {
+    const html = email({
+      head: ['<link rel="stylesheet" href="https://cdn.example.com/email.css">'],
+      body: ["<p>Hi</p>", '<form action="https://example.com/signup"><input name="email"></form>', "<form>again</form>", '<video src="https://example.com/clip.mp4"></video>', '<audio src="https://example.com/tune.mp3"></audio>'],
+    });
+    const stylesheet = about(html, "never loads it");
+    expect(stylesheet).toHaveLength(1);
+    expect(stylesheet[0]).toMatchObject({ code: "email/html-css", severity: "info", line: 4, clients: expect.arrayContaining(["gmail", "outlook-com", "yahoo"]) });
+    const form = about(html, "<form>");
+    expect(form).toHaveLength(1);
+    expect(form[0]).toMatchObject({ line: 8, clients: expect.arrayContaining(["outlook", "yahoo"]) });
+    expect(about(html, "<video>")).toEqual([expect.objectContaining({ line: 10, clients: expect.arrayContaining(["gmail", "outlook-com"]) })]);
+    expect(about(html, "<audio>")).toEqual([expect.objectContaining({ line: 11, clients: expect.arrayContaining(["gmail-app", "outlook-mac"]) })]);
+  });
+
+  it("leaves a font service's stylesheet <link> to the web fonts note, and a <link> that styles nothing out", () => {
+    const fonts = email({ head: ['<link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">'] });
+    expect(about(fonts, "never loads it")).toEqual([]);
+    expect(about(fonts, "web font")).not.toEqual([]);
+    const notStyles = email({ head: ['<link rel="icon" href="https://example.com/favicon.ico">', '<link rel="preconnect" href="https://example.com">'] });
+    expect(about(notStyles, "never loads it")).toEqual([]);
+  });
+
 });

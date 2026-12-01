@@ -8307,6 +8307,1462 @@
     "2": "Partial. Webmail rendering depends on browser support.",
     "3": "Partial. Does not support animation."
    }
+  },
+  "html-form": {
+   "title": "<form> element",
+   "stats": {
+    "apple-mail": {
+     "macos": [
+      [
+       "10.3",
+       "y"
+      ],
+      [
+       "12.4",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "10.3",
+       "y"
+      ],
+      [
+       "12.4",
+       "y"
+      ]
+     ]
+    },
+    "gmail": {
+     "desktop-webmail": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "a #1"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ],
+     "mobile-webmail": [
+      [
+       "2020-02",
+       "y"
+      ]
+     ]
+    },
+    "orange": {
+     "desktop-webmail": [
+      [
+       "2020-01",
+       "n #4"
+      ],
+      [
+       "2021-03",
+       "n"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-01",
+       "n #4"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-01",
+       "n #4"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ]
+    },
+    "outlook": {
+     "windows": [
+      [
+       "2003",
+       "n"
+      ],
+      [
+       "2007",
+       "n"
+      ],
+      [
+       "2010",
+       "n"
+      ],
+      [
+       "2013",
+       "n"
+      ],
+      [
+       "2016",
+       "n"
+      ],
+      [
+       "2019",
+       "n"
+      ]
+     ],
+     "windows-mail": [
+      [
+       "2020-01",
+       "n"
+      ]
+     ],
+     "macos": [
+      [
+       "2011",
+       "n"
+      ],
+      [
+       "2016",
+       "n"
+      ],
+      [
+       "2019",
+       "n"
+      ],
+      [
+       "16.80",
+       "a #6"
+      ]
+     ],
+     "outlook-com": [
+      [
+       "2019-02",
+       "y #2"
+      ],
+      [
+       "2019-10",
+       "a #2 #3"
+      ],
+      [
+       "2024-01",
+       "a #6"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-06",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2019-06",
+       "y"
+      ]
+     ]
+    },
+    "samsung-email": {
+     "android": [
+      [
+       "6.0",
+       "y"
+      ],
+      [
+       "9.0",
+       "y"
+      ]
+     ]
+    },
+    "sfr": {
+     "desktop-webmail": [
+      [
+       "2020-01",
+       "n #4"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-01",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2020-01",
+       "y"
+      ]
+     ]
+    },
+    "thunderbird": {
+     "macos": [
+      [
+       "68.4",
+       "y"
+      ]
+     ]
+    },
+    "yahoo": {
+     "desktop-webmail": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ]
+    },
+    "aol": {
+     "desktop-webmail": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ]
+    },
+    "protonmail": {
+     "desktop-webmail": [
+      [
+       "2020-03",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-03",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-03",
+       "n #5"
+      ]
+     ]
+    },
+    "hey": {
+     "desktop-webmail": [
+      [
+       "2020-06",
+       "n"
+      ]
+     ]
+    },
+    "mail-ru": {
+     "desktop-webmail": [
+      [
+       "2020-10",
+       "n #6"
+      ]
+     ]
+    },
+    "fastmail": {
+     "desktop-webmail": [
+      [
+       "2021-07",
+       "n"
+      ]
+     ]
+    },
+    "laposte": {
+     "desktop-webmail": [
+      [
+       "2021-08",
+       "n #4"
+      ]
+     ]
+    },
+    "gmx": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2022-11",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "web-de": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2022-11",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "ionos-1and1": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    }
+   },
+   "notes": {
+    "1": "Does not submit in iOS with non Google accounts.",
+    "2": "On submit name values are prefixed with `x_`.",
+    "3": "Does not submit in preview pane, but does when the email is opened in a new window.",
+    "4": "Not supported. `<form>` is transformed into `<noform>`.",
+    "5": "Not supported. The `<form>` and its entire content is removed.",
+    "6": "Not supported. The `<form>` is there but values are not submitted."
+   }
+  },
+  "html-video": {
+   "title": "<video> element",
+   "stats": {
+    "apple-mail": {
+     "macos": [
+      [
+       "12.4",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "12.4",
+       "a #5"
+      ],
+      [
+       "13.3",
+       "a #5 #6"
+      ]
+     ]
+    },
+    "gmail": {
+     "desktop-webmail": [
+      [
+       "2019-09",
+       "n #2"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "n #2"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "n #2"
+      ]
+     ],
+     "mobile-webmail": [
+      [
+       "2020-02",
+       "n #2"
+      ]
+     ]
+    },
+    "orange": {
+     "desktop-webmail": [
+      [
+       "2019-09",
+       "y"
+      ],
+      [
+       "2021-03",
+       "n"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "n #1"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "y"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ]
+    },
+    "outlook": {
+     "windows": [
+      [
+       "2003",
+       "y #3"
+      ],
+      [
+       "2007",
+       "n"
+      ],
+      [
+       "2010",
+       "n"
+      ],
+      [
+       "2013",
+       "n"
+      ],
+      [
+       "2016",
+       "n"
+      ],
+      [
+       "2019",
+       "n"
+      ]
+     ],
+     "windows-mail": [
+      [
+       "2019-09",
+       "n"
+      ]
+     ],
+     "macos": [
+      [
+       "2011",
+       "y"
+      ],
+      [
+       "2016",
+       "y"
+      ],
+      [
+       "16.80",
+       "y #11"
+      ]
+     ],
+     "outlook-com": [
+      [
+       "2019-09",
+       "n #4"
+      ],
+      [
+       "2021-05",
+       "n #8"
+      ],
+      [
+       "2024-01",
+       "n #8"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "n #4"
+      ],
+      [
+       "2021-05",
+       "n #8"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "n #4"
+      ],
+      [
+       "2021-05",
+       "n #8"
+      ]
+     ]
+    },
+    "samsung-email": {
+     "android": [
+      [
+       "6.0",
+       "a #5"
+      ]
+     ]
+    },
+    "sfr": {
+     "desktop-webmail": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "y"
+      ]
+     ]
+    },
+    "thunderbird": {
+     "macos": [
+      [
+       "60.9",
+       "y"
+      ]
+     ]
+    },
+    "aol": {
+     "desktop-webmail": [
+      [
+       "2019-09",
+       "n #4"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "n #4"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "n #4"
+      ]
+     ]
+    },
+    "yahoo": {
+     "desktop-webmail": [
+      [
+       "2019-09",
+       "n #4"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-09",
+       "n #4"
+      ]
+     ],
+     "android": [
+      [
+       "2019-09",
+       "n #4"
+      ]
+     ]
+    },
+    "protonmail": {
+     "desktop-webmail": [
+      [
+       "2020-03",
+       "n #7"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-03",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-03",
+       "n"
+      ]
+     ]
+    },
+    "hey": {
+     "desktop-webmail": [
+      [
+       "2020-06",
+       "n"
+      ]
+     ]
+    },
+    "mail-ru": {
+     "desktop-webmail": [
+      [
+       "2020-10",
+       "n"
+      ]
+     ]
+    },
+    "fastmail": {
+     "desktop-webmail": [
+      [
+       "2021-07",
+       "n #9"
+      ]
+     ]
+    },
+    "laposte": {
+     "desktop-webmail": [
+      [
+       "2021-08",
+       "n #10"
+      ]
+     ]
+    },
+    "gmx": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2022-11",
+       "y #5 #6"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "web-de": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2022-11",
+       "y #5 #6"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "ionos-1and1": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n #9"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    }
+   },
+   "notes": {
+    "1": "The `<video>` element is supported, but not the inner `<source>` element so no video can play.",
+    "2": "`<video>`, `<source>` and `<track>` tags are replaced by `<u></u>` tags.",
+    "3": "Buggy. Support depends on the version of Internet Explorer installed.",
+    "4": "`<video>`, `<source>` and `<track>` tags are stripped. The fallback content is shown instead.",
+    "5": "Partial support. Requires the `controls` attribute to play.",
+    "6": "Partial support. `autoplay` is not supported.",
+    "7": "The `<video>` element is supported and the `poster` image is visible, but the video can not play due to a strict Content Security Policy.",
+    "8": "The `<video>` element is supported, but the video can not play due to a strict Content Security Policy.",
+    "9": "Not supported. The `<video>` element and all its content is removed.",
+    "10": "Not supported. The `src` attribute is replaced by `data-src`.",
+    "11": "Partial support. The video can be played by doing a right click and play. But `autoplay` and `controls` are not supported."
+   }
+  },
+  "html-audio": {
+   "title": "<audio> element",
+   "stats": {
+    "apple-mail": {
+     "macos": [
+      [
+       "10.15",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "11.3.1",
+       "y"
+      ],
+      [
+       "12",
+       "y"
+      ],
+      [
+       "13.1",
+       "y"
+      ],
+      [
+       "13.4",
+       "y"
+      ]
+     ]
+    },
+    "gmail": {
+     "desktop-webmail": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "mobile-webmail": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ]
+    },
+    "orange": {
+     "desktop-webmail": [
+      [
+       "2020-04",
+       "y"
+      ],
+      [
+       "2021-03",
+       "n"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-04",
+       "n #3"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-04",
+       "y"
+      ],
+      [
+       "2024-04",
+       "n"
+      ]
+     ]
+    },
+    "outlook": {
+     "windows": [
+      [
+       "2007",
+       "n"
+      ],
+      [
+       "2010",
+       "n"
+      ],
+      [
+       "2013",
+       "n"
+      ],
+      [
+       "2016",
+       "n"
+      ],
+      [
+       "2019",
+       "n"
+      ]
+     ],
+     "windows-mail": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "macos": [
+      [
+       "2016",
+       "y #1"
+      ],
+      [
+       "2019",
+       "n"
+      ],
+      [
+       "16.80",
+       "n"
+      ]
+     ],
+     "outlook-com": [
+      [
+       "2020-04",
+       "n"
+      ],
+      [
+       "2021-05",
+       "n #4"
+      ],
+      [
+       "2024-01",
+       "n #4"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-04",
+       "n"
+      ],
+      [
+       "2021-05",
+       "n #4"
+      ]
+     ],
+     "android": [
+      [
+       "2020-04",
+       "n"
+      ],
+      [
+       "2021-05",
+       "n #4"
+      ]
+     ]
+    },
+    "samsung-email": {
+     "android": [
+      [
+       "6.0",
+       "y"
+      ],
+      [
+       "7.0",
+       "y"
+      ],
+      [
+       "9.0",
+       "y"
+      ],
+      [
+       "10.0",
+       "y"
+      ]
+     ]
+    },
+    "sfr": {
+     "desktop-webmail": [
+      [
+       "2020-04",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-04",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2020-04",
+       "y"
+      ]
+     ]
+    },
+    "thunderbird": {
+     "macos": [
+      [
+       "68.7",
+       "y"
+      ]
+     ],
+     "windows": [
+      [
+       "60",
+       "y"
+      ]
+     ]
+    },
+    "aol": {
+     "desktop-webmail": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ]
+    },
+    "yahoo": {
+     "desktop-webmail": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ]
+    },
+    "protonmail": {
+     "desktop-webmail": [
+      [
+       "2020-04",
+       "n #2"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-04",
+       "n"
+      ]
+     ]
+    },
+    "hey": {
+     "desktop-webmail": [
+      [
+       "2020-06",
+       "n"
+      ]
+     ]
+    },
+    "mail-ru": {
+     "desktop-webmail": [
+      [
+       "2020-10",
+       "n"
+      ]
+     ]
+    },
+    "fastmail": {
+     "desktop-webmail": [
+      [
+       "2021-07",
+       "n #5"
+      ]
+     ]
+    },
+    "laposte": {
+     "desktop-webmail": [
+      [
+       "2021-08",
+       "n #6"
+      ]
+     ]
+    },
+    "gmx": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2022-11",
+       "n #3"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "web-de": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2022-11",
+       "n #3"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "ionos-1and1": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n #5"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "y"
+      ]
+     ]
+    }
+   },
+   "notes": {
+    "1": "Does not play.",
+    "2": "The `src` attribute is transformed into `proton-src`.",
+    "3": "The `<audio>` element is supported but can not be played.",
+    "4": "The `<audio>` element is supported, but the video can not play due to a strict Content Security Policy.",
+    "5": "Not supported. The `<audio>` element and all its content is removed.",
+    "6": "Not supported. The `src` attribute is replaced by `data-src`."
+   }
+  },
+  "html-link": {
+   "title": "<link> element",
+   "stats": {
+    "apple-mail": {
+     "macos": [
+      [
+       "12.4",
+       "y"
+      ],
+      [
+       "16.0",
+       "y"
+      ]
+     ],
+     "ios": [
+      [
+       "12.1",
+       "y"
+      ],
+      [
+       "17.2",
+       "y"
+      ]
+     ]
+    },
+    "gmail": {
+     "desktop-webmail": [
+      [
+       "2019-02",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-02",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2019-02",
+       "n"
+      ]
+     ],
+     "mobile-webmail": [
+      [
+       "2020-02",
+       "n"
+      ]
+     ]
+    },
+    "orange": {
+     "desktop-webmail": [
+      [
+       "2019-08",
+       "y"
+      ],
+      [
+       "2021-03",
+       "n"
+      ],
+      [
+       "2023-12",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-08",
+       "y"
+      ],
+      [
+       "2023-12",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2019-10",
+       "y"
+      ],
+      [
+       "2023-12",
+       "n"
+      ]
+     ]
+    },
+    "outlook": {
+     "windows": [
+      [
+       "2007",
+       "y"
+      ],
+      [
+       "2010",
+       "y"
+      ],
+      [
+       "2013",
+       "y"
+      ],
+      [
+       "2016",
+       "y"
+      ],
+      [
+       "2019",
+       "y"
+      ]
+     ],
+     "windows-mail": [
+      [
+       "2019-02",
+       "y"
+      ]
+     ],
+     "macos": [
+      [
+       "2019-02",
+       "y"
+      ],
+      [
+       "16.80",
+       "n"
+      ]
+     ],
+     "outlook-com": [
+      [
+       "2019-02",
+       "n"
+      ],
+      [
+       "2023-12",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-02",
+       "n"
+      ],
+      [
+       "2023-12",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2019-02",
+       "n"
+      ],
+      [
+       "2023-12",
+       "n"
+      ]
+     ]
+    },
+    "thunderbird": {
+     "macos": [
+      [
+       "60.8",
+       "y"
+      ],
+      [
+       "78.5",
+       "n"
+      ]
+     ]
+    },
+    "yahoo": {
+     "desktop-webmail": [
+      [
+       "2019-02",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-02",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2019-02",
+       "n"
+      ]
+     ]
+    },
+    "aol": {
+     "desktop-webmail": [
+      [
+       "2019-02",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2019-02",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-01",
+       "n"
+      ]
+     ]
+    },
+    "samsung-email": {
+     "android": [
+      [
+       "5.0.10.2",
+       "n"
+      ]
+     ]
+    },
+    "sfr": {
+     "desktop-webmail": [
+      [
+       "2020-01",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-01",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-01",
+       "n"
+      ]
+     ]
+    },
+    "protonmail": {
+     "desktop-webmail": [
+      [
+       "2020-03",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2020-03",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2020-03",
+       "n"
+      ]
+     ]
+    },
+    "hey": {
+     "desktop-webmail": [
+      [
+       "2020-06",
+       "n"
+      ]
+     ]
+    },
+    "mail-ru": {
+     "desktop-webmail": [
+      [
+       "2020-09",
+       "n"
+      ]
+     ]
+    },
+    "fastmail": {
+     "desktop-webmail": [
+      [
+       "2021-07",
+       "n"
+      ]
+     ]
+    },
+    "laposte": {
+     "desktop-webmail": [
+      [
+       "2021-08",
+       "n"
+      ]
+     ]
+    },
+    "gmx": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2022-11",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "web-de": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "ios": [
+      [
+       "2022-11",
+       "y"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "ionos-1and1": {
+     "desktop-webmail": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ],
+     "android": [
+      [
+       "2022-11",
+       "n"
+      ]
+     ]
+    },
+    "wp-pl": {
+     "desktop-webmail": [
+      [
+       "2023-12",
+       "n"
+      ]
+     ]
+    }
+   },
+   "notes": {}
   }
  }
 }

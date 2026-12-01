@@ -6,7 +6,7 @@
  */
 import { readFileSync } from "node:fs";
 import { EMAIL_CLIENTS, type EmailClient } from "../src/email-clients";
-import { HTML_CSS } from "../src/html";
+import { HTML_CSS, HTML_ELEMENTS } from "../src/html";
 import { HOVER_LIMIT, IMAGE_FORMATS, NO_MEDIA_QUERIES, NO_PHONE_STYLES, NO_WEB_FONTS, ROOT_LIMITS, STYLE_LIMITS, STYLE_REMOVED, type Limit } from "../src/limits";
 
 interface Feature {
@@ -271,6 +271,7 @@ describe("email clients from caniemail's tables", () => {
     expect(sorted(NO_PHONE_STYLES)).toEqual(expected("css-at-media", "html-style@head"));
     for (const [format, { clients, feature }] of Object.entries(IMAGE_FORMATS)) expect([format, sorted(clients)]).toEqual([format, expected(feature)]);
     for (const { removes, clients, feature, use } of HTML_CSS) if (feature) expect([removes, sorted(clients)]).toEqual([removes, expected(use ? `${feature}@${use}` : feature)]);
+    for (const { removes, clients, feature } of HTML_ELEMENTS) expect([removes, sorted(clients)]).toEqual([removes, sorted(unsupported(feature!))]);
   });
 
   it("names, for a whole email, the clients that don't support a <style> or a media query at all, and only those", () => {
